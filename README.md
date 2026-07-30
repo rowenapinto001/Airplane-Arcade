@@ -1,6 +1,25 @@
 # Airplane Arcade
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Chrome MV3](https://img.shields.io/badge/Chrome-MV3-4285f4.svg)](manifest.json)
+[![Tech Stack](https://img.shields.io/badge/Tech-HTML%20%2B%20CSS%20%2B%20JS-f7df1e.svg)](#tech-stack)
+[![Status](https://img.shields.io/badge/Status-v0.1.0-43a047.svg)](https://github.com/rowenapinto001/Airplane-Arcade/releases/tag/v0.1.0)
+
 Airplane Arcade is a Manifest V3 Chrome extension containing a small offline mini-game arcade. It includes a compact popup launcher and a full arcade page with ten playable games:
+
+## Demo
+
+Open the extension popup, launch the arcade, and pick any of the ten offline mini-games.
+
+## What it does
+
+Airplane Arcade turns a Chrome extension into a local mini-game hub. It works offline, keeps game state locally, and gives users a quick arcade launcher without accounts, servers, or tracking.
+
+## Why I built this
+
+I wanted to explore browser extension development through games: small interactions, Canvas rendering, local assets, sound effects, keyboard controls, and saved state all in one playful project.
+
+## Features
 
 - Basket & Ball
 - Cloud Ridge Rally
@@ -14,6 +33,15 @@ Airplane Arcade is a Manifest V3 Chrome extension containing a small offline min
 - Runway Circuit
 
 The extension uses vanilla HTML, CSS, JavaScript, Canvas, local SVG art, local PNG icons, local WAV sounds, and `chrome.storage.local`.
+
+## Tech Stack
+
+- Chrome Extension Manifest V3
+- Vanilla HTML, CSS, and JavaScript
+- Canvas
+- Local SVG and PNG assets
+- Local WAV sounds
+- `chrome.storage.local`
 
 ## Folder Structure
 
@@ -51,7 +79,7 @@ The extension uses vanilla HTML, CSS, JavaScript, Canvas, local SVG art, local P
   /sounds/
 ```
 
-## Load The Extension
+## Setup
 
 1. Open Chrome and go to `chrome://extensions`.
 2. Enable **Developer mode**.
@@ -151,8 +179,12 @@ All code, artwork, icons, Cake Maker assets, Sky Hangman assets, Fish Grab Frenz
 4. Import the factory in `/arcade/arcade.js` and add it to `GAME_FACTORIES`.
 5. Store results through `recordGameResult()` in `/shared/storage.js`.
 
-## Known Limitations
+## Notes
 
 - Music is a simple local loop and only starts after a user action.
 - The games are designed for laptop and desktop screens first.
 - Solo AI in Simple Football is intentionally lightweight and playful rather than realistic.
+
+## License
+
+MIT
