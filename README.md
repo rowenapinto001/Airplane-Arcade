@@ -5,11 +5,66 @@
 [![Tech Stack](https://img.shields.io/badge/Tech-HTML%20%2B%20CSS%20%2B%20JS-f7df1e.svg)](#tech-stack)
 [![Status](https://img.shields.io/badge/Status-v0.1.0-43a047.svg)](https://github.com/rowenapinto001/Airplane-Arcade/releases/tag/v0.1.0)
 
+
+<!-- media:start -->
+
+<p align="center">
+  <img src="docs/media/logo.png" width="96" alt="Airplane Arcade logo">
+</p>
+
+<h3 align="center">Ten games, one click away.</h3>
+
+<p align="center">
+  <a href="docs/media/demo.mp4">
+    <img src="docs/media/demo-thumbnail.webp" width="640" alt="Watch the Airplane Arcade demo">
+  </a>
+  <br>
+  <a href="docs/media/demo.mp4"><b>Watch the 30 second demo</b></a>
+</p>
+
+## Screenshots
+
+![Ten games, one click away.](docs/media/1-launcher.webp)
+
+<sub>Ten games, one click away.</sub>
+
+<details>
+<summary><b>See 4 more</b></summary>
+
+### Arcade
+
+![The whole arcade, offline.](docs/media/2-arcade.webp)
+
+<sub>The whole arcade, offline.</sub>
+
+### Game
+
+![Pick one and play.](docs/media/3-game.webp)
+
+<sub>Pick one and play.</sub>
+
+### Two player
+
+![Two players, one laptop.](docs/media/4-two-player.webp)
+
+<sub>Two players, one laptop.</sub>
+
+### Variety
+
+![Ten of them, all different.](docs/media/5-variety.webp)
+
+<sub>Ten of them, all different.</sub>
+
+</details>
+
+<sub>Every screenshot is captured from the real extension running in Chrome, not
+mocked up, so they cannot drift from what the product actually does. Regenerate
+them with the tooling in the store-publishing workspace.</sub>
+
+<!-- media:end -->
+
 Airplane Arcade is a Manifest V3 Chrome extension containing a small offline mini-game arcade. It includes a compact popup launcher and a full arcade page with ten playable games:
 
-## Demo
-
-Open the extension popup, launch the arcade, and pick any of the ten offline mini-games.
 
 ## What it does
 
