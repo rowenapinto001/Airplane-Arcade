@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate the extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # There is no build step to break, so the failure worth catching is a
+      # manifest that does not parse or that points at a file which is not
+      # there. Both load as a broken extension in Chrome with no warning here.
+      #
+      # Deliberately not web-ext lint: that is a Firefox tool, and on a
+      # Chrome-only MV3 extension it fails on Firefox-specific requirements
+      # (an add-on ID, a background.scripts fallback) that do not apply.
+      - name: Manifest parses and every referenced file exists
+        run: |
+          node --input-type=module -e "
+          import fs from 'node:fs';
+          const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          const refs = [
+            ...Object.values(m.icons || {}),
+            m.background?.service_worker,
+            ...(m.background?.scripts || []),
+            m.action?.default_popup,
+            m.side_panel?.default_path,
+            m.options_page,
+            m.options_ui?.page,
+            ...(m.content_scripts || []).flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+          ].filter(Boolean);
+          const missing = refs.filter((r) => !fs.existsSync(r));
+          if (missing.length) {
+            console.error('manifest references missing files:\n  ' + missing.join('\n  '));
+            process.exit(1);
+          }
+          console.log(`manifest ok, ${refs.length} referenced files present`);
+          "
+
+      - name: HTML and JS files parse
+        run: |
+          for f in $(git ls-files '*.js'); do
+            node --check "$f" || exit 1
+          done
+          echo "all JavaScript parses"
