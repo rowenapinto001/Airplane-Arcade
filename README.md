@@ -240,6 +240,11 @@ All code, artwork, icons, Cake Maker assets, Sky Hangman assets, Fish Grab Frenz
 - The games are designed for laptop and desktop screens first.
 - Solo AI in Simple Football is intentionally lightweight and playful rather than realistic.
 
+## Privacy
+
+No accounts, no analytics, and nothing about you is collected.
+Full policy: <https://privacy.signalizeai.org/airplane-arcade>
+
 ## License
 
 MIT
