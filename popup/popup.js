@@ -28,16 +28,27 @@ function renderGameCards() {
       "Offline",
       ...(game.badges || []),
     ];
-    card.innerHTML = `
-      <img src="${game.image}" alt="" />
-      <div>
-        <h2>${game.name}</h2>
-        <p>${getGameProgress(data, game.id)}</p>
-        <div class="badges">
-          ${badges.map((badge) => `<span class="badge ${badge === "Two Player" ? "two" : ""} ${badge === "Offline" ? "offline" : ""}">${badge}</span>`).join("")}
-        </div>
-      </div>
-    `;
+    const img = document.createElement("img");
+    img.src = game.image;
+    img.alt = "";
+
+    const body = document.createElement("div");
+    const heading = document.createElement("h2");
+    heading.textContent = game.name;
+    const progress = document.createElement("p");
+    progress.textContent = getGameProgress(data, game.id);
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "badges";
+    for (const badge of badges) {
+      const span = document.createElement("span");
+      span.className = "badge";
+      if (badge === "Two Player") span.classList.add("two");
+      if (badge === "Offline") span.classList.add("offline");
+      span.textContent = badge;
+      badgeRow.append(span);
+    }
+    body.append(heading, progress, badgeRow);
+    card.append(img, body);
     const play = document.createElement("button");
     play.type = "button";
     play.textContent = "Play";
@@ -62,6 +73,7 @@ function render() {
 }
 
 continueBtn.addEventListener("click", () => {
+  if (!data?.progress.recentlyPlayed) return;
   arcadeAudio.play("button");
   openArcade(routeForGame(data.progress.recentlyPlayed));
   window.close();
@@ -95,4 +107,7 @@ async function boot() {
   render();
 }
 
-boot();
+boot().catch((error) => {
+  console.warn("Unable to load Airplane Arcade launcher", error);
+  recentGame.textContent = "Unavailable";
+});

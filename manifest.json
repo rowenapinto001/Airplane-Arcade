@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "minimum_chrome_version": "114",
   "name": "Airplane Arcade",
   "version": "1.0.0",
   "description": "A colourful offline mini-game arcade with solo and two-player laptop games.",
